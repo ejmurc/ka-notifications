@@ -1,12 +1,23 @@
 export interface BaseNotification {
   __typename: string;
   brandNew: boolean;
-  class_: string;
+  class_: string[];
   date: string;
   kaid: string;
   read: boolean;
   url: string;
   urlsafeKey: string;
+}
+
+export interface Badge {
+  badgeCategory?: number;
+  description: string;
+  fullDescription: string;
+  name: string;
+  relativeUrl?: string;
+  icons: {
+    compactUrl: string;
+  };
 }
 
 export interface ThreadCreatedNotification extends BaseNotification {
@@ -49,15 +60,7 @@ export interface CoachRequestNotification extends BaseNotification {
 export interface BadgeNotification extends BaseNotification {
   __typename: 'BadgeNotification';
   badgeName: string;
-  badge: {
-    description: string;
-    fullDescription: string;
-    name: string;
-    relativeUrl: string;
-    icons: {
-      compactUrl: string;
-    };
-  };
+  badge: Badge;
 }
 
 export interface CourseMasteryGoalCreatedNotification extends BaseNotification {
@@ -126,17 +129,7 @@ export interface ResponseFeedbackNotification extends BaseNotification {
 
 export interface GroupedBadgeNotification extends BaseNotification {
   __typename: 'GroupedBadgeNotification';
-  badgeNotifications: {
-    badge: {
-      badgeCategory: number;
-      description: string;
-      fullDescription: string;
-      name: string;
-      icons: {
-        compactUrl: string;
-      };
-    };
-  };
+  badgeNotifications: { badge: Badge }[];
 }
 
 export interface UnitMasteryGoalCreatedNotification extends BaseNotification {
