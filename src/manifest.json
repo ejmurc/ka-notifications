@@ -6,7 +6,7 @@
   "version": "4.0.9",
   "minimum_chrome_version": "109",
   "homepage_url": "https://github.com/eliasmurcray/ka-notifications",
-  "description": "Reply to notifications and customize your code editor on Khan Academy.",
+  "description": "Read and reply to Khan Academy notifications. Customize the code editor's theme, font, and formatting.",
   "icons": {
     "16": "16.png",
     "32": "32.png",
