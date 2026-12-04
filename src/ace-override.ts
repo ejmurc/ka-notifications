@@ -398,11 +398,13 @@ async function updateEditorSettings(): Promise<void> {
       scratchpadWrapOuter.style.margin = '0';
       scratchpadWrapOuterChild.style.margin = '0';
       scratchpadWrap.style.width = '100vw';
+      scratchpadWrap.style.boxSizing = 'border-box';
     } else {
       mainContentChild.style.margin = '';
       scratchpadWrapOuter.style.margin = '';
       scratchpadWrapOuterChild.style.margin = '';
       scratchpadWrap.style.width = '';
+      scratchpadWrap.style.boxSizing = '';
     }
     editor.resize();
   }
